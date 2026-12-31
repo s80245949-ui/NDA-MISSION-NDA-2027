@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Daily English practice and current affairs learning app.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>English + Current Affairs Master</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#142235;--muted:#627187;--blue:#2459a6;--blue2:#eaf1fc;--line:#e1e7ef;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#10243a;color:white;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:#b9cbe0;font-weight:700}
+h1{font-size:24px;line-height:1.2;margin:7px 0}header p{margin:7px 0 0;color:#d5e0ec;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px 14px 92px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:3}
+.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:0 0 13px;box-shadow:0 3px 12px #14223508}
+h2{font-size:19px;margin:0 0 9px}h3{font-size:16px;margin:0 0 6px}.muted{color:var(--muted);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stat{flex:1;min-width:110px;background:var(--blue2);border-radius:13px;padding:12px}.stat b{font-size:22px;display:block}
+button,.btn{border:0;background:var(--blue);color:#fff;padding:11px 15px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:var(--blue2);color:var(--blue)}button.ghost{background:#f0f3f7;color:var(--ink)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink);margin:6px 0 10px}
+textarea{min-height:115px;resize:vertical}.pill{display:inline-block;background:#eef3f9;color:#34516f;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;margin:2px}
+.news{border-left:3px solid var(--blue);padding-left:12px;margin:13px 0}.news p{margin:4px 0}.news a{color:var(--blue);font-weight:700;text-decoration:none}
+.answer{background:#f5f8fc;border-radius:10px;padding:10px;margin-top:8px}
+.progress{height:8px;background:#e7edf4;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:#2b8a62;width:0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px}
+.small{font-size:13px}.hidden{display:none!important}.good{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Your daily learning companion</div><h1>English + Current Affairs Master</h1><p>Speak clearly. Write confidently. Stay informed.</p></header>
+<main>
+<nav class="tabs" aria-label="Main sections">
+<button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="english">English</button><button class="tab" data-tab="daily">Daily News</button><button class="tab" data-tab="weekly">Weekly Test</button><button class="tab" data-tab="progress">Progress</button>
+</nav>
+<section id="home" class="panel active">
+<div class="card"><h2 id="greeting">Welcome back!</h2><p class="muted" id="today"></p><div class="row"><div class="stat"><b id="streak">0</b><span class="small">Practice days</span></div><div class="stat"><b id="done">0</b><span class="small">Tasks completed</span></div><div class="stat"><b>15 min</b><span class="small">Daily target</span></div></div></div>
+<div class="card"><h2>Today's mission</h2><p>Complete one English speaking task, one short writing task and read today's current-affairs brief.</p><div class="progress"><span id="daybar"></span></div><p class="muted" id="daystatus">0 of 3 daily tasks completed</p><div class="row"><button onclick="showTab('english')">Start English</button><button class="secondary" onclick="showTab('daily')">Read today's news</button></div></div>
+<div class="card"><h2>Suggested routine</h2><p>5 min vocabulary + 5 min speaking + 5 min writing + 5 min current affairs. On weekends, take the weekly quiz and revise your mistakes.</p></div>
+</section>
+<section id="english" class="panel">
+<div class="card"><h2>Speaking practice</h2><span class="pill">Speak for 60 seconds</span><p id="speakPrompt">Introduce yourself and explain one goal you are working towards.</p><div class="row"><button id="newPrompt" class="secondary">New speaking topic</button><button id="speakTimer">Start 60-second timer</button><b id="timer" aria-live="polite">01:00</b></div><p class="muted">Speak aloud. If your browser supports voice typing, you can also dictate into the writing box below.</p></div>
+<div class="card"><h2>Writing practice</h2><p class="muted">Write 5–8 sentences on this topic. Aim for clear sentences and correct grammar.</p><p><b id="writePrompt">Why is discipline important in student life?</b></p><textarea id="writing" placeholder="Write your paragraph here..."></textarea><div class="row"><button id="checkWriting">Review my writing</button><button class="secondary" id="saveWriting">Save practice</button></div><div id="writingFeedback" class="answer hidden" aria-live="polite"></div></div>
+<div class="card"><h2>Word power</h2><p><b id="word">Consistent</b> <span class="pill">Adjective</span></p><p id="meaning">Doing something regularly and steadily.</p><p class="muted" id="example">Example: Consistent practice helps us improve.</p><button class="secondary" id="nextWord">Next word</button></div>
+<div class="card"><h2>Grammar quick check</h2><p id="grammarQ">Choose the correct sentence:</p><div id="grammarOptions"></div><p id="grammarResult" class="small" aria-live="polite"></p></div>
+</section>
+<section id="daily" class="panel">
+<div class="card"><h2>Daily current affairs</h2><p class="muted">Starter briefing · 31 December 2026. Verify developing stories with the linked source before using them in assignments or exams.</p>
+<div class="news"><span class="pill">India · Parliament</span><h3>Winter Session concludes</h3><p>Parliament's Winter Session ended on 30 December. Reports say several bills were passed, including measures concerning railways and anti-doping.</p><a href="https://www.educationtimes.com/learning-current-affairs-today-31-december-2026-important-national-and-international-news-updates/articleshow/137180813.cms" target="_blank" rel="noopener">Read the briefing ↗</a></div>
+<div class="news"><span class="pill">Science · Space</span><h3>ISRO's proposed 2027 launch schedule</h3><p>A report says 14 ISRO launches are proposed for 2027. Remember: a proposed schedule is a plan, not a completed event.</p><a href="https://www.umtvidya.in/current-affairs.php?d=2026-12-01&p=month&page=1&r=national" target="_blank" rel="noopener">Read the update ↗</a></div>
+<div class="news"><span class="pill">Defence · Industry</span><h3>India's defence manufacturing</h3><p>A year-end report discusses domestic defence production, exports and plans to strengthen India's defence industrial base.</p><a href="https://timesofindia.indiatimes.com/defence/news/indias-defence-sector-in-2026-from-bigger-budgets-to-faster-decisions/articleshow/137195797.cms" target="_blank" rel="noopener">Read the report ↗</a></div>
+<div class="news"><span class="pill">Sports · Chess</span><h3>World Blitz Chess</h3><p>Current-affairs reports say Magnus Carlsen won the open World Blitz title in Istanbul.</p><a href="https://testbook.com/prep/current-affairs-31-december-2026/" target="_blank" rel="noopener">Read the sports update ↗</a></div>
+</div>
+<div class="card"><h2>Make your own news note</h2><p class="muted">Add a headline you read from a trusted source. This stays on this device.</p><input id="headline" placeholder="Headline"><input id="source" placeholder="Source name or URL"><textarea id="newsNote" placeholder="What happened? Why is it important?"></textarea><button id="addNews">Save my news note</button><div id="myNews"></div></div>
+</section>
+<section id="weekly" class="panel">
+<div class="card"><h2>Weekly revision test</h2><p class="muted">10 questions · English + general awareness. Take it once a week and review your score.</p><div id="quiz"></div><button id="submitQuiz">Submit weekly test</button><div id="quizResult" class="answer hidden"></div><button class="secondary" id="retryQuiz">Try again</button></div>
+</section>
+<section id="progress" class="panel">
+<div class="card"><h2>Your progress</h2><div class="row"><div class="stat"><b id="pTasks">0</b><span class="small">Tasks done</span></div><div class="stat"><b id="pWords">0</b><span class="small">Writing saves</span></div><div class="stat"><b id="pQuiz">—</b><span class="small">Latest quiz</span></div></div><h3 style="margin-top:18px">Daily checklist</h3><label><input type="checkbox" id="taskSpeak" style="width:auto"> Speaking practice</label><label><input type="checkbox" id="taskWrite" style="width:auto"> Writing practice</label><label><input type="checkbox" id="taskNews" style="width:auto"> Read current affairs</label><p class="muted">Progress is stored locally in this browser on this device.</p><button class="ghost" id="reset">Reset progress</button></div>
+<div class="card"><h2>How to use it well</h2><p>Use the app every day. Read one news item, explain it aloud in your own words, and write a short summary. Every weekend, take the test and revisit difficult words.</p></div>
+</section>
+</main>
+<div class="bottom">English + Current Affairs Master · Learn a little every day</div>
+<script>
+const $=id=>document.getElementById(id);
+const prompts=["Describe a person whose qualities you admire.","Should students read newspapers every day? Give reasons.","Explain why teamwork is important.","Talk about a skill you want to learn and why.","Describe one important event in India this week.","What does being a responsible citizen mean?"];
+const words=[["Consistent","Doing something regularly and steadily.","Consistent practice helps us improve."],["Reliable","Able to be trusted or depended on.","A reliable source gives accurate information."],["Significant","Important or having a special meaning.","The discovery was significant for science."],["Perspective","A way of looking at or understanding something.","Try to understand the issue from another perspective."],["Resilient","Able to recover and keep going after difficulty.","A resilient learner learns from mistakes."]];
+let wi=0,seconds=60,timerId=null;
+const quiz=[
+["Which word means 'dependable'? ",["Reliable","Rapid","Rare"],0],
+["Choose the correct sentence.",["She go to school.","She goes to school.","She going school."],1],
+["What does ISRO stand for?",["Indian Space Research Organisation","International Space Research Office","Indian Satellite Research Office"],0],
+["The Parliament of India has which two Houses?",["Lok Sabha and Rajya Sabha","Assembly and Council","Senate and Congress"],0],
+["Which organisation sets standards in India?",["BIS","FIFA","WHO"],0],
+["What is a synonym of 'significant'?",["Important","Tiny","Unclear"],0],
+["Which tense is used: 'I have completed my work'?",["Present perfect","Simple past","Future"],0],
+["What is the capital of India?",["Mumbai","New Delhi","Kolkata"],1],
+["Which is a good news-reading habit?",["Share every post immediately","Check reliable sources","Read only headlines"],1],
+["What is the plural of 'analysis'?",["Analysises","Analyses","Analysis"],1]
+];
+let answers=[];
+function showTab(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+$("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+$("newPrompt").onclick=()=>{$("speakPrompt").textContent=prompts[Math.floor(Math.random()*prompts.length)];$("writePrompt").textContent=prompts[Math.floor(Math.random()*prompts.length)]};
+$("speakTimer").onclick=()=>{if(timerId){clearInterval(timerId);timerId=null;$("speakTimer").textContent="Start 60-second timer";return}seconds=60;$("speakTimer").textContent="Stop timer";timerId=setInterval(()=>{seconds--;$("timer").textContent=`00:${String(seconds).padStart(2,"0")}`;if(seconds<=0){clearInterval(timerId);timerId=null;$("speakTimer").textContent="Start 60-second timer";$("timer").textContent="Time's up!"}},1000)};
+$("nextWord").onclick=()=>{wi=(wi+1)%words.length;$("word").textContent=words[wi][0];$("meaning").textContent=words[wi][1];$("example").textContent="Example: "+words[wi][2]};
+$("checkWriting").onclick=()=>{let s=$("writing").value.trim(),w=s?s.split(/\s+/).length:0;let tips=[];if(!s)tips.push("Write a few sentences first.");else{if(w<40)tips.push("Try to write at least 40 words.");else tips.push("Good length for a short paragraph.");if(!/[.!?]$/.test(s))tips.push("Finish with suitable punctuation.");if(!/[A-Z]/.test(s[0]))tips.push("Begin with a capital letter.");if(!/\b(because|however|therefore|also|for example)\b/i.test(s))tips.push("Try using a linking word such as 'because' or 'however'.");tips.push("Read it aloud once and check that every sentence is clear.");} $("writingFeedback").innerHTML=tips.map(t=>"• "+t).join("<br>");$("writingFeedback").classList.remove("hidden")};
+$("saveWriting").onclick=()=>{let s=$("writing").value.trim();if(!s)return alert("Write something before saving.");let a=JSON.parse(localStorage.getItem("savedWriting")||"[]");a.push({date:new Date().toLocaleDateString(),text:s});localStorage.setItem("savedWriting",JSON.stringify(a));refresh()};
+function renderQuiz(){answers=[];$("quiz").innerHTML=quiz.map((q,i)=>`<div class="card"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label style="display:block;padding:5px"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join("")}</div>`).join("");$("quizResult").classList.add("hidden")}
+$("submitQuiz").onclick=()=>{let score=0,review=[];quiz.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value===q[2])score++;else review.push(`${i+1}. Correct answer: ${q[1][q[2]]}`)});$("quizResult").innerHTML=`<h3>Your score: ${score}/10</h3><p>${score>=8?"Excellent work!":score>=5?"Good effort. Revise the explanations and try again.":"Keep practising. Review the correct answers below."}</p>${review.join("<br>")}`;$("quizResult").classList.remove("hidden");localStorage.setItem("lastQuiz",score+"/10");refresh()};
+$("retryQuiz").onclick=renderQuiz;renderQuiz();
+$("addNews").onclick=()=>{if(!$("headline").value.trim())return;let a=JSON.parse(localStorage.getItem("myNews")||"[]");a.unshift({h:$("headline").value,s:$("source").value,n:$("newsNote").value});localStorage.setItem("myNews",JSON.stringify(a));$("headline").value=$("source").value=$("newsNote").value="";renderNews()};
+function renderNews(){let a=JSON.parse(localStorage.getItem("myNews")||"[]");$("myNews").innerHTML=a.map(x=>`<div class="answer"><b>${escapeHtml(x.h)}</b><p class="small">${escapeHtml(x.n||"")}</p><span class="muted">${escapeHtml(x.s||"")}</span></div>`).join("")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+["taskSpeak","taskWrite","taskNews"].forEach(id=>$(id).onchange=()=>{localStorage.setItem(id,$(id).checked);refresh()});
+function refresh(){let done=["taskSpeak","taskWrite","taskNews"].filter(id=>$(id).checked).length;$("done").textContent=done;$("daybar").style.width=(done/3*100)+"%";$("daystatus").textContent=done+" of 3 daily tasks completed";$("pTasks").textContent=done;$("pWords").textContent=(JSON.parse(localStorage.getItem("savedWriting")||"[]")).length;$("pQuiz").textContent=localStorage.getItem("lastQuiz")||"—";$("streak").textContent=localStorage.getItem("practiceDays")||"0"}
+["taskSpeak","taskWrite","taskNews"].forEach(id=>$(id).checked=localStorage.getItem(id)==="true");$("reset").onclick=()=>{if(confirm("Clear this app's saved progress on this device?")){localStorage.clear();location.reload()}};renderNews();refresh();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let installEvent;$("greeting").textContent="Welcome back!";window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e});
+</script>
+</body></html>
