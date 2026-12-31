@@ -1,0 +1,17 @@
+{
+  "name": "English + Current Affairs Master",
+  "short_name": "Learning Master",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#10243a",
+  "description": "Daily English practice and current affairs.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
